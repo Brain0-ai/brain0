@@ -92,6 +92,12 @@ async function buildLlm(): Promise<LLMProvider> {
         remote: true,
       });
       break;
+    case "nodecode":
+      provider = new OpenAICompatProvider(c.apiKey, model, c.endpoint, {
+        name: "nodecode",
+        remote: true,
+      });
+      break;
     case "echo":
       provider = new EchoLLM();
       break;

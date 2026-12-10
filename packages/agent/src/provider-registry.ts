@@ -26,6 +26,14 @@ import {
   CHEAPERINFERENCE_ENV_KEY,
   CHEAPERINFERENCE_PROVIDER_ID,
 } from "./cheaperinference.js";
+import {
+  NODECODE_API_BASE,
+  NODECODE_DEFAULT_MODEL,
+  NODECODE_DISPLAY_NAME,
+  NODECODE_DOCS_URL,
+  NODECODE_ENV_KEY,
+  NODECODE_PROVIDER_ID,
+} from "./nodecode.js";
 
 export interface ProviderEntry {
   id: LlmProviderName;
@@ -103,6 +111,19 @@ export const PROVIDER_REGISTRY: readonly ProviderEntry[] = [
       "BRAIN0_LLM_PROVIDER=cheaperinference.",
     docsUrl: CHEAPERINFERENCE_DOCS_URL,
     envKey: CHEAPERINFERENCE_ENV_KEY,
+  },
+  {
+    id: NODECODE_PROVIDER_ID,
+    name: NODECODE_DISPLAY_NAME,
+    endpoint: NODECODE_API_BASE,
+    defaultModel: NODECODE_DEFAULT_MODEL,
+    remote: true,
+    catalog: false,
+    description:
+      "OpenAI-compatible endpoint for Cyber v1 with memory-only zero data retention. Opt-in via " +
+      "BRAIN0_LLM_PROVIDER=nodecode.",
+    docsUrl: NODECODE_DOCS_URL,
+    envKey: NODECODE_ENV_KEY,
   },
   {
     id: "echo",
