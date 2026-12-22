@@ -20,6 +20,11 @@ import {
   CHEAPERINFERENCE_DEFAULT_MODEL,
   CHEAPERINFERENCE_PROVIDER_ID,
 } from "./cheaperinference.js";
+import {
+  NODECODE_API_BASE,
+  NODECODE_DEFAULT_MODEL,
+  NODECODE_PROVIDER_ID,
+} from "./nodecode.js";
 
 export type Env = Record<string, string | undefined>;
 
@@ -29,6 +34,7 @@ export type LlmProviderName =
   | "openai"
   | "orcarouter"
   | "cheaperinference"
+  | "nodecode"
   | "echo";
 
 export interface LlmConfig {
@@ -98,6 +104,17 @@ export function resolveLlmConfig(env: Env): LlmConfig {
     remote: true,
   });
 
+  // Nodecode Cyber v1: a named OpenAI-compatible provider with its own key, endpoint and default
+  // model. Opt-in only (`BRAIN0_LLM_PROVIDER=nodecode`): a key alone must not route prompts to a
+  // remote provider.
+  const nodecode = (): LlmConfig => ({
+    provider: NODECODE_PROVIDER_ID,
+    model: model ?? NODECODE_DEFAULT_MODEL,
+    endpoint: endpoint ?? NODECODE_API_BASE,
+    apiKey: env.NODECODE_API_KEY ?? "",
+    remote: true,
+  });
+
   switch (env.BRAIN0_LLM_PROVIDER?.toLowerCase()) {
     case "ollama":
       return ollama();
@@ -109,6 +126,8 @@ export function resolveLlmConfig(env: Env): LlmConfig {
       return orcarouter();
     case "cheaperinference":
       return cheaperinference();
+    case "nodecode":
+      return nodecode();
     case "echo":
       return { provider: "echo", model: "", endpoint: "", apiKey: "", remote: false };
     default:

@@ -151,6 +151,32 @@ BRAIN0_LLM_PROVIDER=cheaperinference CHEAPER_INFERENCE_API_KEY=… npx brain0 up
 The key is read from the environment only. The providers drawer lists the provider; the key entry
 and the live model list in the drawer stay OrcaRouter-specific.
 
+## Remote reasoning provider: Nodecode
+
+The dashboard's smart chat can also run against [Nodecode](https://nodecode.ai/docs/cyber),
+an OpenAI-compatible inference endpoint for Cyber v1 operated by Foresight Labs with memory-only
+zero data retention. See the [Nodecode Cyber v1 docs](https://nodecode.ai/docs/cyber).
+
+It is opt-in - brain0 stays local by default. The provider has its own id, key variable, endpoint,
+and default model, and uses the same OpenAI Chat Completions transport as the `openai` provider.
+
+| Setting | Value |
+|---|---|
+| Provider id | `nodecode` |
+| Display name | `Nodecode` |
+| Inference base | `https://api.nodecode.ai/v1` |
+| Key variable | `NODECODE_API_KEY` (`sk-nc-...`) |
+| Default model | `nodecode-cyber-v1` |
+| Model override | `BRAIN0_LLM_MODEL` |
+| Endpoint override | `BRAIN0_LLM_ENDPOINT` |
+
+```bash
+BRAIN0_LLM_PROVIDER=nodecode NODECODE_API_KEY=sk-nc-... npx brain0 up
+```
+
+The key is read from the environment only. The providers drawer lists the provider; the key entry
+and the live model list in the drawer stay OrcaRouter-specific.
+
 ## Fail-safe
 
 If the model runtime is unavailable, brain0 never blocks: the summarizer falls back to a
