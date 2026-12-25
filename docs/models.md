@@ -177,6 +177,35 @@ BRAIN0_LLM_PROVIDER=nodecode NODECODE_API_KEY=sk-nc-... npx brain0 up
 The key is read from the environment only. The providers drawer lists the provider; the key entry
 and the live model list in the drawer stay OrcaRouter-specific.
 
+## Remote reasoning provider: TrustedRouter
+
+The dashboard's smart chat can also run against
+[TrustedRouter](https://trustedrouter.com?utm_source=brain0), an OpenAI-compatible LLM router. One
+API key gives access to models from many labs. See the
+[TrustedRouter docs](https://trustedrouter.com/docs?utm_source=brain0), and create a key in the
+[console](https://trustedrouter.com/console/api-keys?utm_source=brain0).
+
+It is opt-in — brain0 stays local by default. The provider has its own id, key variable, endpoint
+and default model, and it uses the same OpenAI Chat Completions transport as the `openai` provider.
+
+| Setting | Value |
+|---|---|
+| Provider id | `trustedrouter` |
+| Display name | `TrustedRouter` |
+| Inference base | `https://api.trustedrouter.com/v1` |
+| Key variable | `TRUSTEDROUTER_API_KEY` |
+| Default model | `deepseek/deepseek-v4-flash` |
+| Model override | `BRAIN0_LLM_MODEL`: any chat model id from the [public model list](https://api.trustedrouter.com/v1/models), e.g. `anthropic/claude-sonnet-5.6` |
+| Endpoint override | `BRAIN0_LLM_ENDPOINT` |
+
+```bash
+BRAIN0_LLM_PROVIDER=trustedrouter TRUSTEDROUTER_API_KEY=… npx brain0 up
+```
+
+Requests to TrustedRouter carry an `X-Title: brain0` header that names the calling app; it holds no
+user or repository data. The key is read from the environment only. The providers drawer lists the
+provider; the key entry and the live model list in the drawer stay OrcaRouter-specific.
+
 ## Fail-safe
 
 If the model runtime is unavailable, brain0 never blocks: the summarizer falls back to a

@@ -38,6 +38,7 @@ import {
   OpenAICompatProvider,
   OpenAIEmbeddingProvider,
   OrcaRouterProvider,
+  TrustedRouterProvider,
   SessionCredentialSource,
   backfillEmbeddings,
   resolveEmbedderConfig,
@@ -97,6 +98,9 @@ async function buildLlm(): Promise<LLMProvider> {
         name: "nodecode",
         remote: true,
       });
+      break;
+    case "trustedrouter":
+      provider = new TrustedRouterProvider(c.apiKey, model, c.endpoint);
       break;
     case "echo":
       provider = new EchoLLM();

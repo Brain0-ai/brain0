@@ -8,6 +8,7 @@
  */
 
 import { classifyOrcaRouterStatus } from "./orcarouter-credentials.js";
+import { TRUSTEDROUTER_API_BASE, TRUSTEDROUTER_APP_TITLE } from "./trustedrouter.js";
 
 export interface LlmMessage {
   role: "system" | "user" | "assistant";
@@ -98,7 +99,7 @@ export class OpenAICompatProvider implements LLMProvider {
     };
   }
 
-  private headers(): Record<string, string> {
+  protected headers(): Record<string, string> {
     const h: Record<string, string> = { "content-type": "application/json" };
     if (this.apiKey) h.authorization = `Bearer ${this.apiKey}`;
     return h;
@@ -165,6 +166,23 @@ export class OrcaRouterProvider extends OpenAICompatProvider {
     } catch (err) {
       throw asOrcaRouterError(err);
     }
+  }
+}
+
+/**
+ * TrustedRouter (`https://api.trustedrouter.com/v1`). The transport is inherited; the only addition
+ * is `X-Title`, the header it reads as the calling app's name. The header is fixed text and is left
+ * out when `BRAIN0_LLM_ENDPOINT` points somewhere else.
+ */
+export class TrustedRouterProvider extends OpenAICompatProvider {
+  constructor(apiKey: string, model: string, baseUrl: string, descriptor?: Partial<ProviderDescriptor>) {
+    super(apiKey, model, baseUrl, { ...descriptor, name: "trustedrouter", remote: true });
+  }
+
+  protected override headers(): Record<string, string> {
+    const h = super.headers();
+    if (this.descriptor.endpoint === TRUSTEDROUTER_API_BASE) h["x-title"] = TRUSTEDROUTER_APP_TITLE;
+    return h;
   }
 }
 
