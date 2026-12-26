@@ -14,6 +14,7 @@ export * from "./llm-config.js";
 export * from "./orcarouter.js";
 export * from "./cheaperinference.js";
 export * from "./nodecode.js";
+export * from "./trustedrouter.js";
 export * from "./orcarouter-credentials.js";
 export * from "./models-catalog.js";
 export * from "./provider-registry.js";

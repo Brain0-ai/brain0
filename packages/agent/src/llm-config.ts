@@ -25,6 +25,11 @@ import {
   NODECODE_DEFAULT_MODEL,
   NODECODE_PROVIDER_ID,
 } from "./nodecode.js";
+import {
+  TRUSTEDROUTER_API_BASE,
+  TRUSTEDROUTER_DEFAULT_MODEL,
+  TRUSTEDROUTER_PROVIDER_ID,
+} from "./trustedrouter.js";
 
 export type Env = Record<string, string | undefined>;
 
@@ -35,6 +40,7 @@ export type LlmProviderName =
   | "orcarouter"
   | "cheaperinference"
   | "nodecode"
+  | "trustedrouter"
   | "echo";
 
 export interface LlmConfig {
@@ -115,6 +121,17 @@ export function resolveLlmConfig(env: Env): LlmConfig {
     remote: true,
   });
 
+  // TrustedRouter: a named OpenAI-compatible router with its own key, endpoint and default model.
+  // Opt-in only (`BRAIN0_LLM_PROVIDER=trustedrouter`): a key alone must not route prompts to a
+  // remote router.
+  const trustedrouter = (): LlmConfig => ({
+    provider: TRUSTEDROUTER_PROVIDER_ID,
+    model: model ?? TRUSTEDROUTER_DEFAULT_MODEL,
+    endpoint: endpoint ?? TRUSTEDROUTER_API_BASE,
+    apiKey: env.TRUSTEDROUTER_API_KEY ?? "",
+    remote: true,
+  });
+
   switch (env.BRAIN0_LLM_PROVIDER?.toLowerCase()) {
     case "ollama":
       return ollama();
@@ -128,6 +145,8 @@ export function resolveLlmConfig(env: Env): LlmConfig {
       return cheaperinference();
     case "nodecode":
       return nodecode();
+    case "trustedrouter":
+      return trustedrouter();
     case "echo":
       return { provider: "echo", model: "", endpoint: "", apiKey: "", remote: false };
     default:

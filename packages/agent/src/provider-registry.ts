@@ -34,6 +34,15 @@ import {
   NODECODE_ENV_KEY,
   NODECODE_PROVIDER_ID,
 } from "./nodecode.js";
+import {
+  TRUSTEDROUTER_API_BASE,
+  TRUSTEDROUTER_DEFAULT_MODEL,
+  TRUSTEDROUTER_DISPLAY_NAME,
+  TRUSTEDROUTER_DOCS_URL,
+  TRUSTEDROUTER_ENV_KEY,
+  TRUSTEDROUTER_KEYS_URL,
+  TRUSTEDROUTER_PROVIDER_ID,
+} from "./trustedrouter.js";
 
 export interface ProviderEntry {
   id: LlmProviderName;
@@ -124,6 +133,20 @@ export const PROVIDER_REGISTRY: readonly ProviderEntry[] = [
       "BRAIN0_LLM_PROVIDER=nodecode.",
     docsUrl: NODECODE_DOCS_URL,
     envKey: NODECODE_ENV_KEY,
+  },
+  {
+    id: TRUSTEDROUTER_PROVIDER_ID,
+    name: TRUSTEDROUTER_DISPLAY_NAME,
+    endpoint: TRUSTEDROUTER_API_BASE,
+    defaultModel: TRUSTEDROUTER_DEFAULT_MODEL,
+    remote: true,
+    catalog: false,
+    description:
+      "OpenAI-compatible router; one key for models from many labs. Opt-in via " +
+      "BRAIN0_LLM_PROVIDER=trustedrouter.",
+    docsUrl: TRUSTEDROUTER_DOCS_URL,
+    keysUrl: TRUSTEDROUTER_KEYS_URL,
+    envKey: TRUSTEDROUTER_ENV_KEY,
   },
   {
     id: "echo",
