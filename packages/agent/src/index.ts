@@ -15,6 +15,7 @@ export * from "./orcarouter.js";
 export * from "./cheaperinference.js";
 export * from "./nodecode.js";
 export * from "./trustedrouter.js";
+export * from "./aiapi-network.js";
 export * from "./orcarouter-credentials.js";
 export * from "./models-catalog.js";
 export * from "./provider-registry.js";

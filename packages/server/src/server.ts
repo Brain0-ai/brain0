@@ -102,6 +102,12 @@ async function buildLlm(): Promise<LLMProvider> {
     case "trustedrouter":
       provider = new TrustedRouterProvider(c.apiKey, model, c.endpoint);
       break;
+    case "aiapi-network":
+      provider = new OpenAICompatProvider(c.apiKey, model, c.endpoint, {
+        name: "aiapi-network",
+        remote: true,
+      });
+      break;
     case "echo":
       provider = new EchoLLM();
       break;
