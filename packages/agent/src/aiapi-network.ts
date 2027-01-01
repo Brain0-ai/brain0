@@ -25,5 +25,14 @@ export const AIAPI_NETWORK_KEYS_URL = "https://aiapi.network/keys";
 /** Environment variable that holds the user's key. */
 export const AIAPI_NETWORK_ENV_KEY = "AI_API_KEY";
 
+/**
+ * Extra request fields. These models think by default and the thinking counts against `max_tokens`,
+ * which can cut the findings JSON, so it is turned off for them. Other models may refuse `none`.
+ */
+export function aiapiNetworkRequestOptions(model: string): Record<string, unknown> {
+  const thinkingOff = ["deepseek-v4.1-flash", "glm-5.3-flash", "gpt-6.1-terra"];
+  return thinkingOff.includes(model) ? { reasoning_effort: "none" } : {};
+}
+
 /** Default model. */
 export const AIAPI_NETWORK_DEFAULT_MODEL = "deepseek-v4.1-flash";

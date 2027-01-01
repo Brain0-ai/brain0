@@ -30,6 +30,7 @@ import {
   readablePayload,
 } from "@brain0/shared";
 import {
+  aiapiNetworkRequestOptions,
   Brain0Agent,
   ClaudeProvider,
   CredentialGenerations,
@@ -103,10 +104,14 @@ async function buildLlm(): Promise<LLMProvider> {
       provider = new TrustedRouterProvider(c.apiKey, model, c.endpoint);
       break;
     case "aiapi-network":
-      provider = new OpenAICompatProvider(c.apiKey, model, c.endpoint, {
-        name: "aiapi-network",
-        remote: true,
-      });
+      provider = new OpenAICompatProvider(
+        c.apiKey,
+        model,
+        c.endpoint,
+        { name: "aiapi-network", remote: true },
+        undefined,
+        aiapiNetworkRequestOptions(model),
+      );
       break;
     case "echo":
       provider = new EchoLLM();

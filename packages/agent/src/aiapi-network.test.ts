@@ -7,7 +7,9 @@ import {
   AIAPI_NETWORK_DOCS_URL,
   AIAPI_NETWORK_ENV_KEY,
   AIAPI_NETWORK_KEYS_URL,
+  aiapiNetworkRequestOptions,
 } from "./aiapi-network.js";
+import { OpenAICompatProvider } from "./llm.js";
 import { activeProviderId, providerEntry } from "./provider-registry.js";
 
 // A placeholder key. Real keys never appear in tests.
@@ -56,4 +58,19 @@ test("the provider registry lists AI API as its own entry", () => {
   assert.equal(entry?.docsUrl, AIAPI_NETWORK_DOCS_URL);
   assert.equal(entry?.keysUrl, AIAPI_NETWORK_KEYS_URL);
   assert.equal(entry?.envKey, AIAPI_NETWORK_ENV_KEY);
+});
+
+test("requests turn thinking off for the documented AI API models only", async (t) => {
+  const bodies: Array<Record<string, unknown>> = [];
+  t.mock.method(globalThis, "fetch", async (_url: string, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)) as Record<string, unknown>);
+    return new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] }));
+  });
+  for (const model of ["deepseek-v4.1-flash", "glm-5.3-flash", "gpt-6.1-terra", "another-model"]) {
+    const llm = new OpenAICompatProvider(FAKE_KEY, model, AIAPI_NETWORK_API_BASE, undefined, undefined, aiapiNetworkRequestOptions(model));
+    await llm.completeStructured([{ role: "user", content: "hi" }], {});
+  }
+  await new OpenAICompatProvider(FAKE_KEY, "deepseek-v4.1-flash").complete([{ role: "user", content: "hi" }]);
+  assert.deepEqual(bodies.map((b) => b.reasoning_effort), ["none", "none", "none", undefined, undefined]);
+  assert.ok(bodies.every((b) => b.max_tokens === 4096));
 });
