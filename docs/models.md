@@ -221,13 +221,13 @@ and default model, and it uses the same OpenAI Chat Completions transport as the
 | Provider id | `aiapi-network` |
 | Display name | `AI API (aiapi.network)` |
 | Inference base | `https://api.aiapi.network/v1` |
-| Key variable | `AI_API_KEY` |
+| Key variable | `AIAPI_NETWORK_API_KEY` |
 | Default model | `deepseek-v4.1-flash` |
 | Model override | `BRAIN0_LLM_MODEL` (bare ids, e.g. `glm-5.3-flash`, `gpt-6.1-terra`) |
 | Endpoint override | `BRAIN0_LLM_ENDPOINT` |
 
 ```bash
-BRAIN0_LLM_PROVIDER=aiapi-network AI_API_KEY=… npx brain0 up
+BRAIN0_LLM_PROVIDER=aiapi-network AIAPI_NETWORK_API_KEY=… npx brain0 up
 ```
 
 The key is read from the environment only. The providers drawer lists the provider; the key entry

@@ -145,7 +145,7 @@ export function resolveLlmConfig(env: Env): LlmConfig {
     provider: AIAPI_NETWORK_PROVIDER_ID,
     model: model ?? AIAPI_NETWORK_DEFAULT_MODEL,
     endpoint: endpoint ?? AIAPI_NETWORK_API_BASE,
-    apiKey: env.AI_API_KEY ?? "",
+    apiKey: env.AIAPI_NETWORK_API_KEY ?? "",
     remote: true,
   });
 

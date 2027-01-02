@@ -25,16 +25,16 @@ test("AI API is a named provider with its own endpoint and default model", () =>
   assert.equal(c.remote, true);
 });
 
-test("AI API reads AI_API_KEY and never auto-selects itself", () => {
+test("AI API reads AIAPI_NETWORK_API_KEY and never auto-selects itself", () => {
   const pinned = resolveLlmConfig({
     BRAIN0_LLM_PROVIDER: "aiapi-network",
-    AI_API_KEY: FAKE_KEY,
+    AIAPI_NETWORK_API_KEY: FAKE_KEY,
   });
   assert.equal(pinned.apiKey, FAKE_KEY);
   assert.equal(activeProviderId({ BRAIN0_LLM_PROVIDER: "AIAPI-Network" }), "aiapi-network");
   // A key alone must not silently reroute prompts away from the local default.
-  assert.equal(resolveLlmConfig({ AI_API_KEY: FAKE_KEY }).provider, "ollama");
-  assert.equal(resolveEmbedderConfig({ AI_API_KEY: FAKE_KEY }).provider, "local");
+  assert.equal(resolveLlmConfig({ AIAPI_NETWORK_API_KEY: FAKE_KEY }).provider, "ollama");
+  assert.equal(resolveEmbedderConfig({ AIAPI_NETWORK_API_KEY: FAKE_KEY }).provider, "local");
 });
 
 test("model and endpoint overrides apply to AI API", () => {

@@ -23,7 +23,7 @@ export const AIAPI_NETWORK_DOCS_URL = "https://docs.aiapi.network/quickstart";
 export const AIAPI_NETWORK_KEYS_URL = "https://aiapi.network/keys";
 
 /** Environment variable that holds the user's key. */
-export const AIAPI_NETWORK_ENV_KEY = "AI_API_KEY";
+export const AIAPI_NETWORK_ENV_KEY = "AIAPI_NETWORK_API_KEY";
 
 /**
  * Extra request fields. These models think by default and the thinking counts against `max_tokens`,
