@@ -43,6 +43,15 @@ import {
   TRUSTEDROUTER_KEYS_URL,
   TRUSTEDROUTER_PROVIDER_ID,
 } from "./trustedrouter.js";
+import {
+  AIAPI_NETWORK_API_BASE,
+  AIAPI_NETWORK_DEFAULT_MODEL,
+  AIAPI_NETWORK_DISPLAY_NAME,
+  AIAPI_NETWORK_DOCS_URL,
+  AIAPI_NETWORK_ENV_KEY,
+  AIAPI_NETWORK_KEYS_URL,
+  AIAPI_NETWORK_PROVIDER_ID,
+} from "./aiapi-network.js";
 
 export interface ProviderEntry {
   id: LlmProviderName;
@@ -147,6 +156,20 @@ export const PROVIDER_REGISTRY: readonly ProviderEntry[] = [
     docsUrl: TRUSTEDROUTER_DOCS_URL,
     keysUrl: TRUSTEDROUTER_KEYS_URL,
     envKey: TRUSTEDROUTER_ENV_KEY,
+  },
+  {
+    id: AIAPI_NETWORK_PROVIDER_ID,
+    name: AIAPI_NETWORK_DISPLAY_NAME,
+    endpoint: AIAPI_NETWORK_API_BASE,
+    defaultModel: AIAPI_NETWORK_DEFAULT_MODEL,
+    remote: true,
+    catalog: false,
+    description:
+      "Hosted OpenAI-compatible API; one key for models from several labs. Opt-in via " +
+      "BRAIN0_LLM_PROVIDER=aiapi-network.",
+    docsUrl: AIAPI_NETWORK_DOCS_URL,
+    keysUrl: AIAPI_NETWORK_KEYS_URL,
+    envKey: AIAPI_NETWORK_ENV_KEY,
   },
   {
     id: "echo",

@@ -30,6 +30,11 @@ import {
   TRUSTEDROUTER_DEFAULT_MODEL,
   TRUSTEDROUTER_PROVIDER_ID,
 } from "./trustedrouter.js";
+import {
+  AIAPI_NETWORK_API_BASE,
+  AIAPI_NETWORK_DEFAULT_MODEL,
+  AIAPI_NETWORK_PROVIDER_ID,
+} from "./aiapi-network.js";
 
 export type Env = Record<string, string | undefined>;
 
@@ -41,6 +46,7 @@ export type LlmProviderName =
   | "cheaperinference"
   | "nodecode"
   | "trustedrouter"
+  | "aiapi-network"
   | "echo";
 
 export interface LlmConfig {
@@ -132,6 +138,17 @@ export function resolveLlmConfig(env: Env): LlmConfig {
     remote: true,
   });
 
+  // AI API (aiapi.network): a named OpenAI-compatible API with its own key, endpoint and default
+  // model. Opt-in only (`BRAIN0_LLM_PROVIDER=aiapi-network`): a key alone must not route prompts to
+  // a remote API.
+  const aiapiNetwork = (): LlmConfig => ({
+    provider: AIAPI_NETWORK_PROVIDER_ID,
+    model: model ?? AIAPI_NETWORK_DEFAULT_MODEL,
+    endpoint: endpoint ?? AIAPI_NETWORK_API_BASE,
+    apiKey: env.AIAPI_NETWORK_API_KEY ?? "",
+    remote: true,
+  });
+
   switch (env.BRAIN0_LLM_PROVIDER?.toLowerCase()) {
     case "ollama":
       return ollama();
@@ -147,6 +164,8 @@ export function resolveLlmConfig(env: Env): LlmConfig {
       return nodecode();
     case "trustedrouter":
       return trustedrouter();
+    case "aiapi-network":
+      return aiapiNetwork();
     case "echo":
       return { provider: "echo", model: "", endpoint: "", apiKey: "", remote: false };
     default:

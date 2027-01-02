@@ -89,6 +89,7 @@ export class OpenAICompatProvider implements LLMProvider {
     // Generous cap so the structured findings JSON is not truncated mid-object (Ollama maps this to
     // num_predict; a small default there would cut the answer → invalid JSON → prose fallback).
     private readonly maxTokens = 4096,
+    private readonly extraBody: Record<string, unknown> = {},
   ) {
     this.descriptor = {
       name: descriptor?.name ?? "openai",
@@ -109,7 +110,7 @@ export class OpenAICompatProvider implements LLMProvider {
     const res = await fetch(`${this.baseUrl}/chat/completions`, {
       method: "POST",
       headers: this.headers(),
-      body: JSON.stringify({ model: this.model, max_tokens: this.maxTokens, ...body }),
+      body: JSON.stringify({ model: this.model, max_tokens: this.maxTokens, ...this.extraBody, ...body }),
     });
     if (!res.ok) throw new Error(`${this.descriptor.name} failed: ${res.status} ${await res.text()}`);
     const json = (await res.json()) as { choices: Array<{ message?: { content?: string } }> };

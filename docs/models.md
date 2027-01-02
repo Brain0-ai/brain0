@@ -206,6 +206,33 @@ Requests to TrustedRouter carry an `X-Title: brain0` header that names the calli
 user or repository data. The key is read from the environment only. The providers drawer lists the
 provider; the key entry and the live model list in the drawer stay OrcaRouter-specific.
 
+## Remote reasoning provider: AI API (aiapi.network)
+
+The dashboard's smart chat can also run against [AI API (aiapi.network)](https://aiapi.network), a
+hosted OpenAI-compatible API. One API key gives access to models from several labs. See the
+[AI API docs](https://docs.aiapi.network/quickstart), and create a key on the
+[keys page](https://aiapi.network/keys).
+
+It is opt-in — brain0 stays local by default. The provider has its own id, key variable, endpoint
+and default model, and it uses the same OpenAI Chat Completions transport as the `openai` provider.
+
+| Setting | Value |
+|---|---|
+| Provider id | `aiapi-network` |
+| Display name | `AI API (aiapi.network)` |
+| Inference base | `https://api.aiapi.network/v1` |
+| Key variable | `AIAPI_NETWORK_API_KEY` |
+| Default model | `deepseek-v4.1-flash` |
+| Model override | `BRAIN0_LLM_MODEL` (bare ids, e.g. `glm-5.3-flash`, `gpt-6.1-terra`) |
+| Endpoint override | `BRAIN0_LLM_ENDPOINT` |
+
+```bash
+BRAIN0_LLM_PROVIDER=aiapi-network AIAPI_NETWORK_API_KEY=… npx brain0 up
+```
+
+The key is read from the environment only. The providers drawer lists the provider; the key entry
+and the live model list in the drawer stay OrcaRouter-specific.
+
 ## Fail-safe
 
 If the model runtime is unavailable, brain0 never blocks: the summarizer falls back to a
