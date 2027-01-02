@@ -4,6 +4,7 @@
 [advisories]
 version = 2
 yanked = "deny"
+ignore = [{ id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, no safe upgrade exists" }]
 # Build fails on any security advisory affecting the dependency tree.
 
 [licenses]

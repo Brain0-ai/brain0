@@ -41,7 +41,7 @@ Founders and project bots are exempt. The authoritative allowlist is the
 `allowlist` input of `.github/workflows/cla.yml`; keep this list in sync with it:
 
 - Founders: `nicolalessi`, `AntonioVerdiglione1996`.
-- Bots: `dependabot[bot]`, `github-actions[bot]`, `brain0-bot`.
+- Bots: `dependabot[bot]`, `github-actions[bot]`, `brain0-bot`, `loopbolt[bot]`.
 
 `brain0-enterprise` is authored only by the copyright holders and therefore requires **no** CLA.
 

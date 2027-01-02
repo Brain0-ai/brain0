@@ -42,7 +42,7 @@ jobs:
           branch: 'main'
           # Founders and project bots are exempt from the gate. Keep in sync with
           # cla/README.md. Replace the founder placeholders with real GitHub usernames.
-          allowlist: 'nicolalessi,AntonioVerdiglione1996,dependabot[bot],github-actions[bot],brain0-bot'
+          allowlist: 'nicolalessi,AntonioVerdiglione1996,dependabot[bot],github-actions[bot],brain0-bot,loopbolt[bot]'
           # Message shown to a contributor who still needs to sign.
           custom-notsigned-prcomment: >-
             Thank you for your contribution! Before we can merge it, please sign the brain0
